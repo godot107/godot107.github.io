@@ -17,8 +17,8 @@ quarter ended, it was gone. The risk
 wasn't hidden: it was in the same public report, in lines the 2008 model had no reason to look at.*
 
 *Updated December 2, 2026: a bank closed the day before this post went up, and it was one the reports did **not**
-show until the very end. See [the update](#update-a-failure-the-reports-didnt-show) and the
-[revisions](#revisions) at the end.*
+show until the very end. See [the update](#update-a-failure-the-reports-didnt-show), the new
+[remediation playbook](#playbook) and the [revisions](#revisions) at the end.*
 
 Every insured U.S. bank files a public financial report with its regulators each quarter, called a **Call
 Report**. The FDIC publishes all of them. So I asked a historical question: **using only what was public at the
@@ -29,7 +29,7 @@ This is the pre-failure companion to [an earlier post on reading a failed bank's
 files](/blog/2026/reading-a-failed-banks-loan-files/). That one starts the day a bank closes; this one asks whether
 anyone could have seen it coming.
 
-## The rules I set first
+## 📏 The rules I set first
 
 Research like this can do harm. A public list of banks "likely to fail" could start the very depositor runs it
 studies; in 2023, uninsured deposits left in hours. So the scope was fixed before any modeling:
@@ -42,7 +42,7 @@ studies; in 2023, uninsured deposits left in hours. So the scope was fixed befor
   were already known by then.
 - **Predictions written down before results.** Model settings were fixed in advance, with no tuning.
 
-## Why accuracy is the wrong score
+## 🎯 Why accuracy is the wrong score
 
 Bank failures are rare: about 1 in 300 bank-quarters even at the height of the 2008–2012 wave, and 1 in 1,500 in
 2024–2025. A model that never predicts a failure is **99.9% accurate and useless**. So every result here uses
@@ -53,7 +53,7 @@ harder questions:
 - **Recall in the riskiest 1%:** what share of the next year's failures were in the top tier?
 - **Lift:** how much more often a flagged bank failed than an average one.
 
-## Finding 1: in 2008, the warning signs were loud, and simple rules did as well as models
+## 🏚️ Finding 1: in 2008, the warning signs were loud, and simple rules did as well as models
 
 Banks that failed in the 2008 wave had rising bad loans, shrinking capital and losses for quarters beforehand.
 Tested year by year, out of time:
@@ -76,7 +76,7 @@ Across 544 failed banks, the median construction book was **30% noncurrent** at 
 the same model frozen at the end of 2007 and tested on the crisis. A random split lets a bank's later quarters, and
 its failure, leak into training. Both numbers stay in the results so the difference is visible.
 
-## Finding 2: in 2023, the 2008 playbook looked in the wrong place
+## 🏃 Finding 2: in 2023, the 2008 playbook looked in the wrong place
 
 Silicon Valley Bank had few bad loans and an 8% leverage ratio, which is why the credit model liked it. Its risk
 sat on two other lines of the same report:
@@ -97,13 +97,17 @@ A "rates and run" rule multiplies the two: unrealized losses relative to equity,
 | Citizens Bank, Sac City, Iowa (loan losses) | **#25** | #239 |
 | Heartland Tri-State Bank (reported fraud) | #990 | #503 |
 
+{% include figure.liquid path="assets/img/bank-early-warning/two_lenses_2022q4.png" class="img-fluid rounded z-depth-1" %}
+
+<div class="caption">Same report, two lenses. The credit model put SVB, Signature and First Republic among the safer banks; the rates-and-run rule put SVB in the riskiest 2%. Labels are ranks out of 4,773.</div>
+
 **The honest caveat:** this rule writes down a mechanism that became well understood *after* March 2023. The fair
 conclusion is that the ingredients were public, not that an analyst in 2022 would have built this exact score.
 A model can only learn the kinds of failure it has seen, and 2001–2021 had none like this. So the dashboard's risk
 score is the **worse of two lenses**, the credit model and the rates-and-run rule, and the second is labeled as
 hindsight wherever it appears.
 
-## Finding 3: I tested it on the future, and two of my five predictions failed
+## 🔮 Finding 3: I tested it on the future, and two of my five predictions failed
 
 Everything above is a backtest. Careful, but the methods were chosen while looking at 2001–2023. So before
 downloading a single report or failure after 2023, I committed a **pre-registered forward test** to the repo: the
@@ -128,24 +132,42 @@ still the riskiest. What "riskiest" means in percent had moved.
 One more surprise: the FDIC's own sources disagreed for a while. Its data API ran two months behind its published
 failed bank list and was missing two 2026 closings. The test merges in the list's later closings and says so.
 
-## Update: a failure the reports didn't show
+## 🆕 Update: a failure the reports didn't show {#update-a-failure-the-reports-didnt-show}
 
 On **November 27, 2026**, the day before this post went up, regulators closed **United Fidelity Bank, fsb** in
 Evansville, Indiana, a \\$6 billion savings bank. It closed after the forward test's cutoff, so it isn't in the
 numbers above. I scored it anyway, with the same frozen model, on every report that was public before it closed.
 
-**The model missed it until the last report.** On eleven reports in a row it sat in the Normal or Elevated tiers,
+**The model missed it until the last report.** 📉 On eleven reports in a row it sat in the Normal or Elevated tiers,
 between #1,163 and #2,729 of about 4,500 banks, never in the High tier. Then its report for September 30, 2026, public
 about two weeks before the closing, ranked it **#1 of 4,284**.
 
-The loan book explains both halves. **89% of its loans were apartment-building (multifamily) loans**, a kind of
+{% include figure.liquid path="assets/img/bank-early-warning/ufb_timeline.png" class="img-fluid rounded z-depth-1" %}
+
+<div class="caption">United Fidelity's risk score on every report public before it closed, scored by the model frozen at the end of 2023. It never reached the High tier until the last report, when nonaccrual loans jumped from 0.5% to 71%.</div>
+
+**Why it wasn't close.** 🔍 Breaking the model's score into its inputs shows it *did* see what was unusual. At
+the 2025 Q3 report, expensive funding (top 1% cost of funds), bond losses, brokered deposits and real estate
+relative to capital pushed it toward "riskier" by about +5.4 on the model's log-odds scale. Bad loans, which
+carried the 2008 failures, added about zero: they looked like the median bank's. And two inputs pushed the other
+way by 3.6 in all: a loan book that was 91% real estate, and its capital after bond losses. The model holds
+several overlapping measures of the same things, and in 2001–2023, a high real-estate share, *given* the real
+estate-to-capital ratio, went with fewer failures. The net push left it around the 80th percentile. Its 1-year
+failure probability was about the same as the average bank's. And its uninsured deposits were below the median,
+so the rates-and-run lens had nothing to flag.
+
+{% include figure.liquid path="assets/img/bank-early-warning/ufb_contributions.png" class="img-fluid rounded z-depth-1" %}
+
+<div class="caption">How each input moved the frozen model's score for United Fidelity against the median bank, 2025 Q3 report. Orange pushed toward riskier, blue toward safer.</div>
+
+The loan book explains the rest. **89% of its loans were apartment-building (multifamily) loans**, a kind of
 commercial real estate. For two years, under 1% of its loans were reported as nonaccrual (no longer being repaid
 as agreed). In its last report, about **70%** were. Losses that size, recognized in one quarter, leave nothing for
 a model of quarterly reports to see in advance. I tried a hindsight refit, and it didn't help: only one earlier
 failed bank had more than half its loans in multifamily, and as a group such banks failed *less* often than
 average. A model can't learn a pattern history never showed it.
 
-**One public signal was there years earlier.** The OCC, its regulator, had put the bank under a public consent
+**One public signal was there years earlier.** 📜 The OCC, its regulator, had put the bank under a public consent
 order in October 2023. So I added a new piece to the study: the OCC's and the former OTS's public enforcement
 orders, 2001–2023, matched to the same reports and counted only from the date each order became public.
 
@@ -157,6 +179,10 @@ orders, 2001–2023, matched to the same reports and counted only from the date 
   came in at 7.1, so that prediction failed.
 - **Timing changed between eras.** In 2008–2012 the financial numbers usually turned first. In 2013–2023 the
   order came first for 14 of the 15 failed banks that had both.
+
+{% include figure.liquid path="assets/img/bank-early-warning/orders_fail_rate.png" class="img-fluid rounded z-depth-1" %}
+
+<div class="caption">Share of bank-quarters followed by a failure within a year, by the strongest public order open at the time. OCC- and OTS-supervised banks only; an order counts from 60 days after it was issued.</div>
 
 What the order couldn't show was the outcome. United Fidelity met every numeric target in it: its leverage ratio
 rose from 8.0% to 10.2%, above the order's 9%, and brokered deposits fell from 45% of deposits to 21%. On public
@@ -171,7 +197,38 @@ pseudonymous bank. The full results are in
 [reports/ENFORCEMENT.md](https://github.com/godot107/bank-early-warning/blob/main/reports/ENFORCEMENT.md) and
 [reports/FORWARD_POST.md](https://github.com/godot107/bank-early-warning/blob/main/reports/FORWARD_POST.md).
 
-## What I built on top of it
+## 🧭 Update: what banks actually did, and a playbook of paths {#playbook}
+
+The chat analyst (below) drafts remediation plans. A fair question is whether those are real steps or AI filler.
+The steps don't come from the model: they come from a fixed catalog, each tied to a source (the PCA statute,
+FDIC enforcement manuals, the 2006 real estate guidance). The model only arranges them and adds the bank's numbers.
+So I checked the catalog against history. For each of **1,814 banks** that entered the Critical tier from 2005 to
+2021, I compared that report with the bank's report a year later.
+
+{% include figure.liquid path="assets/img/bank-early-warning/remediation_paths.png" class="img-fluid rounded z-depth-1" %}
+
+<div class="caption">Share of banks that took each step within a year of entering the Critical tier, by how they ended. "If heavy" means the bank had that red flag to begin with.</div>
+
+- ✅ **The steps are real.** Raising capital, cutting construction loans, replacing brokered deposits and shrinking
+  all happened at scale.
+- 💰 **Raising capital and getting back to profit separated the survivors.** Banks still open at the end of 2022
+  did each about 45% of the time; banks that failed, 5–11%.
+- 📉 **Shrinking isn't a way out.** 65% of the banks that failed shrank, mostly by force: loans running off, assets
+  sold, brokered funding cut off.
+- 🏛️ **Supervisors usually moved first.** Among national banks and thrifts, 62% of those that later failed were
+  already under a public order when the model put them in the Critical tier.
+
+From that I built a **playbook by situation**: for a bank with, say, bad loans above its capital and reserves, it
+lists each option, how many banks in that spot managed it, and how they ended. Of those 331 banks, the 35% that
+cut commercial real estate loans failed 46% of the time, against 75% for the ones that didn't. Only 8% got back to
+profit within a year, and of those, 16% failed.
+
+The honest limit: this is history, not cause and effect. Banks that could raise capital were often healthier to
+begin with, and the deciding question, whether investors would put money in, isn't in any public report. The plan
+can name the right steps; it can't tell which ones a given bank can pull off. The full playbook is in
+[reports/REMEDIATION.md](https://github.com/godot107/bank-early-warning/blob/main/reports/REMEDIATION.md).
+
+## 🛠️ What I built on top of it
 
 The research runs on a laptop for free. To make it usable by someone who isn't going to read Python, I deployed it
 on Microsoft Azure.
@@ -209,7 +266,7 @@ and the FDIC's Resolutions Handbook.
 
 <div class="caption">"Draft a remediation plan for Corus Bank in 2008 Q4." The breached flags, the loan books behind them and the capital gap, then steps for now, 90 days and 12 months, each tagged supervisor or bank. Every bank links to its detail page, and the exact rows behind the answer download as CSV or JSON.</div>
 
-## An AI analyst built to assume it will be fooled
+## 🛡️ An AI analyst built to assume it will be fooled
 
 An assistant over a database invites two questions: what if someone talks it into something, and what if it makes
 something up? The design answers both in code, not in the prompt:
@@ -228,7 +285,7 @@ The checks caught real errors. In one test the model wrote that Corus needed no 
 *below* the thresholds. It was above them, at 7.2%. The fix was to have the tool state which side of each line the
 bank is on, in words, rather than trust the model to read a zero correctly.
 
-## What the data taught me
+## 💡 What the data taught me
 
 - **Zero isn't zero.** From 2020, about 37% of banks report 0 for every risk-based capital ratio. They chose the
   simpler Community Bank Leverage Ratio framework and don't file those ratios. Read literally, the zeros produced
@@ -248,7 +305,7 @@ Every rebuild runs through **quality gates** that stop before the database or th
 label must match the FDIC's published failed bank list (566 of 566 by certificate and date), AUC floors, the scope
 rule, pseudonym checks and row counts.
 
-## Who it's for
+## 👥 Who it's for
 
 **Supervisors and researchers:** a tested, open set of indicators with their legal basis, a historical record of
 how early each failure showed, and evidence that can be downloaded and checked rather than taken on trust.
@@ -258,7 +315,7 @@ discount to book value. The project documents how that process works and what fa
 like at their last report: the median failure in 2008–2012 cost the insurance fund 23% of the bank's assets. That
 is history about failed banks only; it doesn't point at open ones.
 
-## Limits
+## ⚠️ Limits
 
 - After 2012 failures are rare, about 60 in 2013–2023 and 10 in the forward test, so the quiet-period numbers have
   wide error bars.
@@ -274,8 +331,8 @@ The code, the pre-registration, the results, the design decisions and the full l
 any other agency. Informational research only, not financial, investment or legal advice. Only banks that failed
 are named.*
 
-## Revisions
+## 📝 Revisions {#revisions}
 
 - **December 2, 2026:** added the update on United Fidelity Bank, fsb (closed November 27, 2026) and the
-  enforcement-order results; added this list. The original findings and numbers are unchanged.
+  enforcement-order results, with why the model missed it and four charts; added emoji section markers and this list. Added the remediation playbook section. The original findings and numbers are unchanged.
 - **November 28, 2026:** first published.

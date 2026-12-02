@@ -16,6 +16,10 @@ trained on the 2008 crisis. That put it among the safer banks in the country. Te
 quarter ended, it was gone. The risk
 wasn't hidden: it was in the same public report, in lines the 2008 model had no reason to look at.*
 
+*Updated December 2, 2026: a bank closed the day before this post went up, and it was one the reports did **not**
+show until the very end. See [the update](#update-a-failure-the-reports-didnt-show) and the
+[revisions](#revisions) at the end.*
+
 Every insured U.S. bank files a public financial report with its regulators each quarter, called a **Call
 Report**. The FDIC publishes all of them. So I asked a historical question: **using only what was public at the
 time, could those reports have flagged a bank's failure in the following year?** And did the signals that worked
@@ -124,6 +128,49 @@ still the riskiest. What "riskiest" means in percent had moved.
 One more surprise: the FDIC's own sources disagreed for a while. Its data API ran two months behind its published
 failed bank list and was missing two 2026 closings. The test merges in the list's later closings and says so.
 
+## Update: a failure the reports didn't show
+
+On **November 27, 2026**, the day before this post went up, regulators closed **United Fidelity Bank, fsb** in
+Evansville, Indiana, a \\$6 billion savings bank. It closed after the forward test's cutoff, so it isn't in the
+numbers above. I scored it anyway, with the same frozen model, on every report that was public before it closed.
+
+**The model missed it until the last report.** On eleven reports in a row it sat in the Normal or Elevated tiers,
+between #1,163 and #2,729 of about 4,500 banks, never in the High tier. Then its report for September 30, 2026, public
+about two weeks before the closing, ranked it **#1 of 4,284**.
+
+The loan book explains both halves. **89% of its loans were apartment-building (multifamily) loans**, a kind of
+commercial real estate. For two years, under 1% of its loans were reported as nonaccrual (no longer being repaid
+as agreed). In its last report, about **70%** were. Losses that size, recognized in one quarter, leave nothing for
+a model of quarterly reports to see in advance. I tried a hindsight refit, and it didn't help: only one earlier
+failed bank had more than half its loans in multifamily, and as a group such banks failed *less* often than
+average. A model can't learn a pattern history never showed it.
+
+**One public signal was there years earlier.** The OCC, its regulator, had put the bank under a public consent
+order in October 2023. So I added a new piece to the study: the OCC's and the former OTS's public enforcement
+orders, 2001–2023, matched to the same reports and counted only from the date each order became public.
+
+- Banks under an open order failed within a year at **8.9×** the rate of other banks. Under the strongest kind
+  (a PCA or capital directive), 79% of the banks that got one failed.
+- **As a model input, orders added nothing.** They mostly land on banks whose numbers already look bad.
+- **As a separate flag beside the risk tier, they helped:** "High tier or under an order" caught **84%** of
+  failing bank-quarters instead of 77%, while flagging 1.4× as many. I had predicted at least 8 points more. It
+  came in at 7.1, so that prediction failed.
+- **Timing changed between eras.** In 2008–2012 the financial numbers usually turned first. In 2013–2023 the
+  order came first for 14 of the 15 failed banks that had both.
+
+What the order couldn't show was the outcome. United Fidelity met every numeric target in it: its leverage ratio
+rose from 8.0% to 10.2%, above the order's 9%, and brokered deposits fell from 45% of deposits to 21%. On public
+data it looked like a bank recovering. Only its earnings stayed negative. **Public data can show that a bank is
+under an order and whether its capital is coming from profits. It can't show what examiners see in the loan
+files.**
+
+Coverage note: FDIC and Federal Reserve orders, which cover state-chartered banks, couldn't be downloaded
+reliably, so this part covers national banks and savings institutions only. The enforcement data stays in the
+research and doesn't reach the dashboard or the chat, because an "under order" flag could be used to unmask a
+pseudonymous bank. The full results are in
+[reports/ENFORCEMENT.md](https://github.com/godot107/bank-early-warning/blob/main/reports/ENFORCEMENT.md) and
+[reports/FORWARD_POST.md](https://github.com/godot107/bank-early-warning/blob/main/reports/FORWARD_POST.md).
+
 ## What I built on top of it
 
 The research runs on a laptop for free. To make it usable by someone who isn't going to read Python, I deployed it
@@ -226,3 +273,9 @@ The code, the pre-registration, the results, the design decisions and the full l
 *An independent personal research project using public FDIC data. Not affiliated with or endorsed by the FDIC or
 any other agency. Informational research only, not financial, investment or legal advice. Only banks that failed
 are named.*
+
+## Revisions
+
+- **December 2, 2026:** added the update on United Fidelity Bank, fsb (closed November 27, 2026) and the
+  enforcement-order results; added this list. The original findings and numbers are unchanged.
+- **November 28, 2026:** first published.

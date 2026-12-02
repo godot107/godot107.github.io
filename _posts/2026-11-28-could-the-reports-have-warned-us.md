@@ -7,7 +7,7 @@ tags: data-science
 categories: project
 giscus_comments: true
 related_posts: true
-thumbnail: assets/img/bank-early-warning/dashboard.png
+thumbnail: assets/img/bank-early-warning/cover.png
 og_image: https://willieman.com/assets/img/og/could-the-reports-have-warned-us.png
 ---
 
@@ -15,6 +15,13 @@ og_image: https://willieman.com/assets/img/og/could-the-reports-have-warned-us.p
 trained on the 2008 crisis. That put it among the safer banks in the country. Ten weeks after that report's
 quarter ended, it was gone. The risk
 wasn't hidden: it was in the same public report, in lines the 2008 model had no reason to look at.*
+
+<div class="row justify-content-center">
+<div class="col-sm-10 col-md-7">
+{% include figure.liquid loading="eager" path="assets/img/bank-early-warning/cover.png" class="img-fluid rounded z-depth-1" alt="Cover: The same public report, read two ways: the credit model trained on the 2008 crisis ranked Silicon Valley Bank #3,746 of 4,773; a rule for rate losses and runnable deposits ranked it #70." %}
+</div>
+</div>
+<div class="caption">The same public report, read two ways: the credit model trained on the 2008 crisis ranked Silicon Valley Bank #3,746 of 4,773; a rule for rate losses and runnable deposits ranked it #70.</div>
 
 *Updated December 2, 2026: a bank closed the day before this post went up, and it was one the reports did **not**
 show until the very end. See [the update](#update-a-failure-the-reports-didnt-show), the new
@@ -334,5 +341,5 @@ are named.*
 ## 📝 Revisions {#revisions}
 
 - **December 2, 2026:** added the update on United Fidelity Bank, fsb (closed November 27, 2026) and the
-  enforcement-order results, with why the model missed it and four charts; added emoji section markers and this list. Added the remediation playbook section. The original findings and numbers are unchanged.
+  enforcement-order results, with why the model missed it and four charts; added emoji section markers and this list. Added the remediation playbook section and a cover image. The original findings and numbers are unchanged.
 - **November 28, 2026:** first published.

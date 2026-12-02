@@ -7,13 +7,20 @@ tags: data-science
 categories: project
 giscus_comments: true
 related_posts: true
-thumbnail: assets/img/failed-bank-docai/loan_view.png
+thumbnail: assets/img/failed-bank-docai/cover.png
 og_image: https://willieman.com/assets/img/og/reading-a-failed-banks-loan-files.png
 ---
 
 *In 2009 and 2010, U.S. banks failed at a pace of two to three a week. In March 2023, Silicon Valley Bank lost its
 depositors in about a day. Each time, someone had to turn a failed bank's paperwork into numbers a buyer would
 pay for, quickly.*
+
+<div class="row justify-content-center">
+<div class="col-sm-10 col-md-7">
+{% include figure.liquid loading="eager" path="assets/img/failed-bank-docai/cover.png" class="img-fluid rounded z-depth-1" alt="Cover: Rules written for three banks' paperwork read nothing at the next bank; a trained model read 96–99.7% of values at banks it had never seen, with a person checking about 2%." %}
+</div>
+</div>
+<div class="caption">Rules written for three banks' paperwork read nothing at the next bank; a trained model read 96–99.7% of values at banks it had never seen, with a person checking about 2%.</div>
 
 When a bank fails, the FDIC steps in as **receiver**. It sells the bank, usually to a healthy one, and manages
 whatever the buyer doesn't take. Buyers price what they're getting by its loans, and the loans live in **loan

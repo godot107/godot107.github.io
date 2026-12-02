@@ -172,8 +172,45 @@ def fpa():
     save(im, "assets/img/auditable-fpa-forecast/cover.png")
 
 
+def bank_warning():
+    im, d = canvas("Silicon Valley Bank · 2022 Q4 report")
+    cards = [("2008 credit model", "bad loans, capital", "#3,746", "among the safer banks", GREY),
+             ("Rates-and-run rule", "bond losses x uninsured deposits", "#70", "riskiest 2%", RED)]
+    for i, (lab, sub, rank, note, c) in enumerate(cards):
+        x0 = 60 + i * 450
+        d.rounded_rectangle(P(x0, 190, x0 + 430, 700), 28 * S, fill="white", outline=(220, 225, 233), width=3 * S)
+        d.rounded_rectangle(P(x0, 190, x0 + 430, 216), 0, fill=c)
+        d.text(P(x0 + 215, 310), lab, font=F(34), fill=INK, anchor="mm")
+        d.text(P(x0 + 215, 358), sub, font=F(24, False), fill=MUTED, anchor="mm")
+        d.text(P(x0 + 215, 500), rank, font=F(104), fill=MUTED if i == 0 else c, anchor="mm")
+        d.text(P(x0 + 215, 600), f"of 4,773 · {note}", font=F(26, False), fill=MUTED, anchor="mm")
+    d.text(P(500, 790), "Same public report.", font=F(48), fill=INK, anchor="mm")
+    d.text(P(500, 860), "The warning was in lines the 2008 playbook didn't read.", font=F(27, False), fill=MUTED, anchor="mm")
+    save(im, "assets/img/bank-early-warning/cover.png")
+
+
+def loan_files():
+    im, d = canvas("Reading a failed bank's loan files")
+    rows = [("Hand-written rules, at the next bank", 0.0, "0%", RED),
+            ("Trained model, at banks it never saw", 0.96, "96–99.7%", GREEN)]
+    for i, (lab, v, txt, c) in enumerate(rows):
+        y = 230 + i * 250
+        d.text(P(60, y), lab, font=F(34), fill=INK, anchor="lm")
+        d.rounded_rectangle(P(60, y + 45, 940, y + 145), 18 * S, fill=(226, 230, 237))
+        if v > 0:
+            d.rounded_rectangle(P(60, y + 45, 60 + 880 * v, y + 145), 18 * S, fill=c)
+            d.text(P(60 + 880 * v - 26, y + 95), txt, font=F(48), fill="white", anchor="rm")
+        else:
+            d.text(P(90, y + 95), txt, font=F(48), fill=c, anchor="lm")
+        d.text(P(60, y + 185), "of loan values read correctly", font=F(26, False), fill=MUTED, anchor="lm")
+    d.text(P(60, 860), "0 wrong values got through.", font=F(40), fill=INK, anchor="lm")
+    d.text(P(60, 920), "A person reviewed about 2% of them.", font=F(30, False), fill=MUTED, anchor="lm")
+    save(im, "assets/img/failed-bank-docai/cover.png")
+
+
 COVERS = {"great-war": great_war, "congress-417": congress_417, "factions": factions, "eval-lab": eval_lab,
-          "ab-test": ab_test, "fpa": fpa}
+          "ab-test": ab_test, "fpa": fpa,
+          "bank-warning": bank_warning, "loan-files": loan_files}
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or COVERS):

@@ -1,0 +1,7 @@
+{% comment %}
+  Beta chat assistant (projects/site-chat). Turn off with site_chat.enabled: false in _config.yml.
+{% endcomment %}
+{% if site.site_chat.enabled and site.site_chat.api_url %}
+  <link rel="stylesheet" href="{{ '/assets/css/site-chat.css' | relative_url | bust_file_cache }}">
+  <script defer src="{{ '/assets/js/site-chat.js' | relative_url | bust_file_cache }}" data-api="{{ site.site_chat.api_url }}"></script>
+{% endif %}

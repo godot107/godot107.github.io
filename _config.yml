@@ -695,3 +695,8 @@ jsonresume:
   - languages
   - interests
   - references
+
+# Beta chat assistant (projects/site-chat). api_url = the HTTP API from infra/deploy.sh.
+site_chat:
+  enabled: true
+  api_url: https://cv2zkn7tsk.execute-api.us-east-1.amazonaws.com

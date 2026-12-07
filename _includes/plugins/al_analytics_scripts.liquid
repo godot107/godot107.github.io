@@ -1,0 +1,7 @@
+{% comment %}
+  Local override of al_folio_core's al_analytics_scripts.liquid (1.0.15): the original line below,
+  plus the site-chat widget, because the theme's scripts.liquid has no hook for custom scripts.
+  If al_folio_core changes this file, copy its new contents above the site_chat include.
+{% endcomment %}
+{% al_analytics_scripts %}
+{% include site_chat.liquid %}

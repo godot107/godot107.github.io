@@ -7,7 +7,12 @@
   var me = document.currentScript;
   var API = me && me.getAttribute("data-api");
   if (!API) return;
-  var KEY = "siteChatSession";
+  var KEY = "siteChatSession", LOGKEY = "siteChatLog", OPENKEY = "siteChatOpen", KEEP = 40;
+  // The transcript is kept in this tab only (sessionStorage) so it survives clicking through the site.
+  // It is for display: the server keeps its own history and the browser never sends past turns.
+  function get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function put(k, v) { try { if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { /* storage off */ } }
+  function saved() { try { return JSON.parse(get(LOGKEY) || "[]"); } catch (e) { return []; } }
   var LINK = /https:\/\/(?:www\.)?(?:willieman\.com|github\.com\/godot107)(?:\/[^\s)<>"']*)?/g;
 
   function el(tag, cls, text) {
@@ -43,6 +48,9 @@
   var head = el("div", "sc-head");
   head.appendChild(el("strong", null, "Site assistant"));
   head.appendChild(el("span", "sc-badge", "beta"));
+  var fresh = el("button", "sc-new", "New chat");
+  fresh.type = "button";
+  head.appendChild(fresh);
   var close = el("button", "sc-close", "×");
   close.type = "button";
   close.setAttribute("aria-label", "Close");
@@ -67,11 +75,16 @@
   panel.appendChild(log);
   panel.appendChild(form);
 
-  function say(who, text) {
+  function say(who, text, keep) {
     var p = el("p", "sc-msg sc-" + who);
     addText(p, text);
     log.appendChild(p);
     log.scrollTop = log.scrollHeight;
+    if (keep) {
+      var l = saved();
+      l.push({ w: who, t: text });
+      put(LOGKEY, JSON.stringify(l.slice(-KEEP)));
+    }
     return p;
   }
 
@@ -89,6 +102,7 @@
   function toggle(open) {
     panel.hidden = !open;
     btn.setAttribute("aria-expanded", String(open));
+    put(OPENKEY, open ? "1" : null);
     if (open) {
       if (!log.childNodes.length) say("bot", "Hi! Ask me about Willie's projects, blog posts or experience.");
       if (!checked) {
@@ -98,33 +112,40 @@
           .then(function (b) { if (b.available === false) setAvailable(false); })
           .catch(function () { /* the first message will report any problem */ });
       }
-      if (!input.disabled) input.focus();
+      if (!input.disabled && !restoring) input.focus();
     }
   }
 
   btn.addEventListener("click", function () { toggle(panel.hidden); });
   close.addEventListener("click", function () { toggle(false); btn.focus(); });
+  fresh.addEventListener("click", function () {
+    put(KEY, null);
+    put(LOGKEY, null);
+    while (log.firstChild) log.removeChild(log.firstChild);
+    say("bot", "Hi! Ask me about Willie's projects, blog posts or experience.");
+    if (!input.disabled) input.focus();
+  });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) toggle(false); });
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var q = input.value.trim();
     if (!q || send.disabled) return;
-    say("me", q);
+    say("me", q, true);
     input.value = "";
     send.disabled = true;
     var wait = say("bot sc-wait", "…");
     fetch(API.replace(/\/$/, "") + "/chat", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ message: q, session: sessionStorage.getItem(KEY) || "" })
+      body: JSON.stringify({ message: q, session: get(KEY) || "" })
     })
       .then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (b) {
-        if (b.session) sessionStorage.setItem(KEY, b.session);
+        if (b.session) put(KEY, b.session);
         wait.remove();
         if (b.paused) return setAvailable(false, b.reply);
-        say("bot", b.reply || b.error || "Sorry, something went wrong.");
+        say("bot", b.reply || b.error || "Sorry, something went wrong.", Boolean(b.reply));
         send.disabled = false;
         input.focus();
       })
@@ -137,4 +158,10 @@
 
   document.body.appendChild(btn);
   document.body.appendChild(panel);
+
+  // Carry the chat over from the previous page in this tab: same transcript, panel open if it was.
+  var restoring = true;
+  saved().forEach(function (m) { if (m && (m.w === "me" || m.w === "bot")) say(m.w, String(m.t)); });
+  if (get(OPENKEY) === "1") toggle(true);
+  restoring = false;
 })();

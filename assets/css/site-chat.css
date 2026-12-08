@@ -32,3 +32,6 @@
 .sc-send { border: 0; border-radius: 8px; padding: .45rem .8rem; background: var(--global-theme-color, #b509ac); color: #fff; cursor: pointer; }
 .sc-send:disabled { opacity: .5; cursor: wait; }
 @media print { .sc-open, .sc-panel { display: none !important; } }
+.sc-new { margin-left: auto; border: 1px solid currentColor; border-radius: 999px; background: none; color: inherit; font-size: 0.75rem; padding: 0.1rem 0.6rem; cursor: pointer; opacity: 0.8; }
+.sc-new:hover, .sc-new:focus-visible { opacity: 1; }
+.sc-new + .sc-close { margin-left: 0.4rem; }

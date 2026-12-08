@@ -700,3 +700,4 @@ jsonresume:
 site_chat:
   enabled: true
   api_url: https://cv2zkn7tsk.execute-api.us-east-1.amazonaws.com
+  turnstile_sitekey: 0x4AAAAAAGmkB2XLJITd2WKD # public Cloudflare Turnstile key (bot check on job fit + contact)

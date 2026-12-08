@@ -44,9 +44,6 @@ Here's exactly what happens to what you type:
 
 Even so, please don't type anything into the chat that you wouldn't want a stranger to read.
 
-{% comment %}
-  Uncomment this section when the site-chat full deploy (contact form + unanswered-question log) is live.
-
 ### Contacting me through the chat
 
 - **The "Contact Willie" form only sends what you give it**, and only after you tick the consent box:
@@ -62,11 +59,11 @@ Even so, please don't type anything into the chat that you wouldn't want a stran
   you the result, so you can see that nothing is left. Only your open browser tab knows the conversation's random ID,
   so nobody else can delete your chat, and the button works even when the assistant is switched off.
   It can't recall a Contact form you already sent; email me for that.
-{% endcomment %}
 
 ### Your choices
 
-- **Delete it sooner.** Email [contact@willieman.com](mailto:contact@willieman.com) and tell me roughly when you chatted
+- **Delete it now.** Click "Delete chat" in the chat box (see above).
+- **Or ask me.** Email [contact@willieman.com](mailto:contact@willieman.com) and tell me roughly when you chatted
   and what you asked. I'll delete it, usually within a few days. If you can't remember, it's gone after 7 days anyway.
 - **Ask what I have.** The same address works for any question about your information.
 

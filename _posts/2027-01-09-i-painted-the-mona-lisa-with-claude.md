@@ -94,6 +94,26 @@ style." Copying one painting *does* have a right answer, so the critic can just 
 That's steadier and faster. (My earlier GAN experiments found the same thing: the learned critic on its own didn't
 help.)
 
+## Not deep learning, but the same principles
+
+The painter is written in PyTorch, the library behind most deep learning. There's no neural network here, so why?
+Because what PyTorch really does is "optimise any numbers through any calculation you can write down." It does three
+things this project needs:
+
+- **It works out the nudges.** To improve 64 strokes at once, the computer needs to know which way to move each of
+  their 704 numbers, through curves, tapering, soft edges and layers of paint. PyTorch records the drawing and
+  calculates all of that automatically. A neural network is a big pile of numbers nudged the same way; here the
+  pile is brush strokes.
+- **It uses the graphics card.** Billions of small calculations per round, run in parallel: minutes, not hours.
+- **It brings a good nudging rule** (an optimiser called Adam) that adapts how big each step is.
+
+That matters because art is a non-linear problem. Move a stroke one pixel and the result has no simple formula:
+edges fade in curves, and every layer of paint mixes with the one below. Worse, there are many "decent but wrong"
+answers, like a stroke that settles halfway across an eye in the cheek's colour. Deep learning fights the same
+problem, and this project borrows its two fixes: **start with good guesses** (the original's colour, along its edges)
+and **go from coarse to fine** (big brushes on a blurred target first), so the early strokes find the right answer
+before the detail work begins. It's the same way a painter blocks in shapes before touching the eyes.
+
 ## Into GIMP, and the bug that made the video
 
 The painter's output is a plain list: stroke 1, stroke 2, … stroke 4,432. Claude sends GIMP a small program through

@@ -9,15 +9,24 @@ nav: false
 _Last updated December 8, 2026._
 
 I built this site to share my work, not to collect data about you. This page explains, in plain language,
-what little the site keeps and why. If anything here is unclear, email me at
+what the site collects and why. If anything here is unclear, email me at
 [contact@willieman.com](mailto:contact@willieman.com).
 
 ### Reading the site
 
-- **No analytics or tracking.** I don't run Google Analytics or any other tracker, and I don't sell or share visitor data.
+- **Google Analytics.** I use Google Analytics to see how many people visit, which pages they read, how they found
+  the site and roughly where they are (city or country level). It sets cookies so it can tell a returning visitor
+  from a new one, and Google processes this data under [its own privacy policy](https://policies.google.com/privacy).
+  Google Analytics doesn't store IP addresses. I only look at the totals in Google's reports, and it never sees what you
+  type into the chat. To opt out, use a browser setting or extension that blocks trackers, or Google's
+  [opt-out add-on](https://tools.google.com/dlpage/gaoptout).
+- **I don't sell visitor data**, and I don't share it with anyone beyond the services named on this page.
 - **Hosting.** The site is hosted on GitHub Pages. Like any web host, GitHub may keep standard server logs
   (such as IP addresses) under [its own privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
   I never see those logs.
+- **Fonts and code libraries.** Pages load fonts and standard code libraries from public services (Google Fonts and
+  jsDelivr), plus citation badges from Altmetric and Dimensions. Like any server, they see your IP address when your
+  browser fetches those files.
 - **Comments.** Some posts have a comment section powered by giscus, which loads from giscus.app and stores comments
   as GitHub Discussions. You only share your GitHub account if you choose to sign in and comment.
 
@@ -29,7 +38,7 @@ Here's exactly what happens to what you type:
 - **Chats are deleted after 7 days.** I keep them for a week so I can spot wrong or unhelpful answers and fix them.
   After that they are deleted automatically.
 - **Chats aren't tied to who you are.** Each conversation gets a random ID that lives only in your browser tab.
-  There's no account, no cookie that follows you, and no name attached.
+  The chat itself sets no cookies, needs no account and attaches no name.
 - **Your IP address is never stored.** To stop abuse, the assistant limits how many questions one connection can ask
   per hour. It does this with a scrambled, one-way code of your IP address that can't be turned back into the address,
   and even that code is thrown away after about two hours.

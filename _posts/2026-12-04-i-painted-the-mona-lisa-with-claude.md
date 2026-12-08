@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "I painted the Mona Lisa with Claude. It never generated a single image."
-date: 2027-01-09 09:00:00-0600
+date: 2026-12-04 09:00:00-0600
 description: No image generator, no copy and paste. A program on my graphics card worked out 4,432 brush strokes, a critic checked them against the original, and Claude replayed every stroke live in GIMP while OBS recorded. Here's how it knows where to put a brush.
 tags: data-science
 categories: project

@@ -59,7 +59,12 @@
   log.setAttribute("aria-live", "polite");
   var note = el("p", "sc-note",
     "An AI assistant that answers from this site's posts and resume. It can be wrong, so check the linked page. " +
-    "Chats are kept for 30 days to improve it; please don't share personal details.");
+    "Chats are deleted after 7 days and aren't tied to who you are. Please don't share personal details.");
+  var privacy = el("a", null, "How chats are handled");
+  privacy.href = "/privacy/";
+  note.appendChild(document.createTextNode(" "));
+  note.appendChild(privacy);
+  note.appendChild(document.createTextNode("."));
   var form = el("form", "sc-form");
   var input = el("input", "sc-input");
   input.type = "text";

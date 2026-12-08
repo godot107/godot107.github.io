@@ -14,19 +14,20 @@ what the site collects and why. If anything here is unclear, email me at
 
 ### Reading the site
 
-- **Google Analytics.** I use Google Analytics to see how many people visit, which pages they read, how they found
-  the site and roughly where they are (city or country level). It sets cookies so it can tell a returning visitor
-  from a new one, and Google processes this data under [its own privacy policy](https://policies.google.com/privacy).
-  Google Analytics doesn't store IP addresses. I only look at the totals in Google's reports, and it never sees what you
-  type into the chat. To opt out, use a browser setting or extension that blocks trackers, or Google's
-  [opt-out add-on](https://tools.google.com/dlpage/gaoptout).
+- **Google Analytics, only if you say yes.** When you first visit, a banner asks whether you accept analytics cookies.
+  Google Analytics doesn't load at all unless you click "Accept all". If you accept, it shows me how many people visit,
+  which pages they read, how they found the site and roughly where they are (city or country level). It sets cookies to
+  tell a returning visitor from a new one, and Google processes this data under
+  [its own privacy policy](https://policies.google.com/privacy). Google Analytics doesn't store IP addresses, I only look
+  at totals in Google's reports, and it never sees what you type into the chat.
+  <button type="button" class="btn btn-sm btn-outline-primary" data-cc="show-preferencesModal">Change my cookie choice</button>
 - **I don't sell visitor data**, and I don't share it with anyone beyond the services named on this page.
 - **Hosting.** The site is hosted on GitHub Pages. Like any web host, GitHub may keep standard server logs
   (such as IP addresses) under [its own privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
   I never see those logs.
 - **Fonts and code libraries.** Pages load fonts and standard code libraries from public services (Google Fonts and
-  jsDelivr), plus citation badges from Altmetric and Dimensions. Like any server, they see your IP address when your
-  browser fetches those files.
+  jsDelivr), and a few pages show images hosted elsewhere (such as Medium). Like any server, they see your IP address
+  when your browser fetches those files, and an image host may set its own cookie.
 - **Comments.** Some posts have a comment section powered by giscus, which loads from giscus.app and stores comments
   as GitHub Discussions. You only share your GitHub account if you choose to sign in and comment.
 

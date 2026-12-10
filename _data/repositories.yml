@@ -1,13 +1,14 @@
 github_users:
   - godot107
 
-repo_description_lines_max: 2
-
-github_repos:
-  - godot107/UM-Apple-Cultivars-Climate-Change
-  - godot107/tf-idf-app
-  - godot107/amazon_sentiment
-  - godot107/yahoo_basketball_dfs
-  - godot107/azureml-public
-  - godot107/azure-databricks-public
-  - godot107/learn_flask
+# /repositories/ shows the most recently pushed public repos, refreshed every day by the
+# deploy workflow (bin/make_repo_cards.py -> _data/repo_cards.yml). Edit the rules here.
+repo_cards:
+  count: 8 # how many cards
+  pin: [] # always shown first, in this order, e.g. [stroke-painter]
+  exclude: # never shown
+    - godot107.github.io # this site
+    - godot107 # profile README
+  # Repos with no GitHub description are skipped unless they get one here.
+  descriptions:
+    failed-bank-docai: Document AI over failed-bank loan files, with a loan-desk Q&A agent and a loan viewer.

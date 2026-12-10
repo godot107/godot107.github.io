@@ -97,6 +97,14 @@ jobs:
           valueFile: "_config.yml"
           propertyPath: "giscus.repo"
           value: ${{ github.repository }}
+      - name: Refresh repository cards 🗂️
+        # Picks the most recently pushed public repos for /repositories/ (rules in _data/repositories.yml).
+        # Keeps the committed _data/repo_cards.yml if GitHub can't be reached.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip3 install pyyaml
+          python3 bin/make_repo_cards.py
       - name: Install and Build 🔧
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick

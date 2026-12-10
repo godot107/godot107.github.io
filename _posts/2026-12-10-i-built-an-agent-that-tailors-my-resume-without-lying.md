@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "I built an agent that tailors my resume to every job, and it isn't allowed to lie"
-date: 2026-12-10 09:00:00-0600
+date: 2026-12-10 00:00:00-0600
 description: Resume-Loop is my agentic job-application pipeline. Claude Code tailors a one-page resume and cover letter to each posting, small Python tools score the fit and check every PDF, and nothing gets claimed that I can't defend in an interview.
 tags: data-science
 categories: project

@@ -21,7 +21,7 @@ plain English, gets its numbers from the warehouse and its explanations from the
 first post covered what the 2025 laws cost. This one covers what it took to make the assistant safe to put in front
 of people.
 
-Code, evaluation runs and the full write-up: [github.com/godot107/tx-fiscal-radar](https://github.com/godot107/tx-fiscal-radar).
+The code and evaluation runs are private for now.
 
 ## Two ways to search: mine, and Foundry's
 

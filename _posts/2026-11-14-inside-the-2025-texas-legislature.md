@@ -24,7 +24,7 @@ Those records are all public. The Texas Legislative Council publishes every bill
 Budget Board fiscal note as bulk files. They're thorough, and they're written one bill at a time. So I built a
 pipeline that reads all of them, on Microsoft Azure, and kept it running for 2027.
 
-Code, results and runbooks: [github.com/godot107/tx-fiscal-radar](https://github.com/godot107/tx-fiscal-radar).
+The code is private for now.
 
 This is the second of two Azure projects about turning documents into data you can trust. The first,
 [Nine insurers mailed me a price](/blog/2026/nine-insurers-mailed-me-a-price/), reads home-insurance letters with

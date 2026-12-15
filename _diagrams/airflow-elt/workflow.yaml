@@ -1,0 +1,18 @@
+width: 1400
+rows:
+  - - {id: tlc, icon: internet, title: "NYC TLC", sub: "monthly taxi files"}
+  - - {id: wait, icon: timer, title: "Wait for publish", sub: "sensor, retries"}
+    - {id: load, icon: python, title: "Replace the month", sub: "idempotent load"}
+    - {id: gate, icon: filter, title: "Quality gate", sub: "bad month stops here"}
+  - - {id: asset, icon: "badge:ASSET", title: "Asset event", sub: "data, not a clock"}
+    - {id: dbt, icon: "badge:dbt", title: "dbt models", sub: "staging → marts"}
+    - {id: bi, icon: powerbi, title: "Metrics + dashboards", sub: "MetricFlow, Superset"}
+edges:
+  - [tlc, wait]
+  - [wait, load]
+  - [load, gate]
+  - [gate, asset, "pass"]
+  - [asset, dbt]
+  - [dbt, bi]
+groups:
+  - {rows: [1, 1], label: "Airflow 3: taxi_ingest, once per month"}

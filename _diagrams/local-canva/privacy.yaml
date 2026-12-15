@@ -1,0 +1,20 @@
+width: 1150
+rows:
+  - - {id: a1, icon: folder, title: "Your family photos", sub: "on your phone or PC"}
+    - {id: a2, icon: upload-cloud, title: "Uploaded", sub: "to the platform's servers"}
+    - {id: a3, icon: web, title: "Edited in their app", sub: "AI tools behind a subscription"}
+    - {id: a4, icon: pdf, title: "Download to print", sub: "card lives in their account"}
+  - - {id: b1, icon: folder, title: "Your family photos", sub: "on your PC"}
+    - {id: b2, icon: private, title: "Never leave the house", sub: "no account, no upload"}
+    - {id: b3, icon: editor, title: "GIMP + local AI", sub: "free tools, your GPU"}
+    - {id: b4, icon: pdf, title: "PDF in your folder", sub: "yours in 10 years"}
+edges:
+  - [a1, a2]
+  - [a2, a3]
+  - [a3, a4]
+  - [b1, b2]
+  - [b2, b3]
+  - [b3, b4]
+groups:
+  - {rows: [0, 0], label: "Online design app"}
+  - {rows: [1, 1], label: "This workflow"}

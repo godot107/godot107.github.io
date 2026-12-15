@@ -1,0 +1,17 @@
+width: 1400
+rows:
+  - - {id: nab, icon: "badge:NAB", title: "Numenta benchmark", sub: "58 labeled streams"}
+  - - {id: coin, icon: "badge:50/50", title: "Coin flip", sub: "the floor"}
+    - {id: z, icon: python, title: "Rolling z-score", sub: "one-line rule"}
+    - {id: rcf, icon: kinesis, title: "Random Cut Forest", sub: "the Kinesis lab"}
+    - {id: lstm, icon: gpu, title: "LSTM and others", sub: "the fancy ones"}
+  - - {id: score, icon: review, title: "Two scorecards", sub: "benchmark score · what on-call feels"}
+edges:
+  - [nab, coin]
+  - [nab, z]
+  - [nab, rcf]
+  - [nab, lstm]
+  - [coin, score]
+  - [z, score]
+  - [rcf, score]
+  - [lstm, score]

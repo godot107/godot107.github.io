@@ -1,0 +1,14 @@
+width: 1400
+rows:
+  - - {id: eia, icon: "badge:EIA", title: "EIA-930", sub: "3.8M hourly grid reports"}
+  - - {id: clean, icon: filter, title: "Clean + check", sub: "bad rows, gaps"}
+    - {id: tech, icon: python, title: "8 techniques", sub: "written from scratch"}
+    - {id: fc, icon: timer, title: "Day-ahead forecasts", sub: "mine vs the operators'"}
+  - - {id: yard, icon: review, title: "Check the yardstick", sub: "two wins weren't real"}
+    - {id: out, icon: doc, title: "Honest result", sub: "operators won fairly"}
+edges:
+  - [eia, clean]
+  - [clean, tech]
+  - [tech, fc]
+  - [fc, yard]
+  - [yard, out]

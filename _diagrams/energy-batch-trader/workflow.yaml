@@ -1,0 +1,18 @@
+width: 1400
+rows:
+  - - {id: cron, icon: githubactions, title: "Daily after the close", sub: "GitHub Actions, no server"}
+  - - {id: eia, icon: "badge:EIA", title: "Risk gate", sub: "inventory surprise → skip"}
+    - {id: data, icon: python, title: "Adjusted prices", sub: "refuse synthetic data"}
+    - {id: tgt, icon: filter, title: "Target holdings", sub: "SMA 50/200 filter"}
+  - - {id: diff, icon: python, title: "Trade the gap", sub: "what I own vs should own"}
+    - {id: broker, icon: "badge:PAPER", title: "Paper broker", sub: "fake money, real fills"}
+    - {id: msg, icon: telegram, title: "Evening report", sub: "traded or not"}
+edges:
+  - [cron, eia]
+  - [eia, data]
+  - [data, tgt]
+  - [tgt, diff]
+  - [diff, broker]
+  - [broker, msg]
+groups:
+  - {rows: [1, 2], label: "No AI in the trade decision: plain, reproducible rules"}

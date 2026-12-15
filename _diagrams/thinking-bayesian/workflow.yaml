@@ -1,0 +1,14 @@
+width: 1400
+rows:
+  - - {id: dec, icon: user, title: "State the decision", sub: "price, ship, apply, fund"}
+  - - {id: prior, icon: doc, title: "What we knew", sub: "prior"}
+    - {id: data, icon: "badge:DATA", title: "The data", sub: "often thin"}
+    - {id: model, icon: python, title: "NumPyro model", sub: "pooling across groups"}
+  - - {id: post, icon: filter, title: "Whole distribution", sub: "not one number"}
+    - {id: act, icon: review, title: "Decide on it", sub: "expected value, risk"}
+edges:
+  - [dec, prior]
+  - [prior, model]
+  - [data, model]
+  - [model, post]
+  - [post, act]

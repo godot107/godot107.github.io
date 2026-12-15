@@ -1,0 +1,22 @@
+width: 1150
+rows:
+  - - {id: you, icon: chat, title: "You describe the card", sub: "one sentence in a chat", x: 0.2}
+    - {id: claude, icon: assistant, title: "Claude plans the steps", sub: "Claude Code, in the cloud", x: 0.55}
+  - - {id: gpu, icon: gpu, title: "Local AI image model", sub: "ComfyUI + SDXL, RTX 5060 Ti"}
+    - {id: drafts, icon: drafts, title: "4 drafts", sub: "about 50 seconds"}
+    - {id: pick, icon: review, title: "You pick one", sub: "you stay art director"}
+  - - {id: up, icon: upscale, title: "Print-size upscale", sub: "1650 x 2550, 9 seconds"}
+    - {id: gimp, icon: editor, title: "GIMP lays out the card", sub: "Claude drives it via a plugin"}
+    - {id: pdf, icon: pdf, title: "2-page PDF", sub: "outside + inside"}
+    - {id: print, icon: printer, title: "Home printer", sub: "cardstock, fold, done"}
+edges:
+  - [you, claude]
+  - [claude, gpu, "prompt"]
+  - [gpu, drafts]
+  - [drafts, pick]
+  - [pick, up]
+  - [up, gimp]
+  - [gimp, pdf]
+  - [pdf, print]
+groups:
+  - {rows: [1, 2], label: "On this PC"}

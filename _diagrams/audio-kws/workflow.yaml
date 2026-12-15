@@ -1,0 +1,16 @@
+width: 1400
+rows:
+  - - {id: mic, icon: user, title: "Someone speaks", sub: "Speech Commands"}
+  - - {id: feat, icon: python, title: "Sound to features", sub: "spectrogram frames"}
+  - - {id: rnn, icon: "badge:RNN", title: "Small RNN", sub: "reads in order"}
+    - {id: cnn, icon: "badge:CNN", title: "CNN", sub: "reads a picture"}
+    - {id: ast, icon: gpu, title: "Transformer", sub: "big, pretrained"}
+  - - {id: dev, icon: review, title: "Tested like a device", sub: "beyond one accuracy number"}
+edges:
+  - [mic, feat]
+  - [feat, rnn]
+  - [feat, cnn]
+  - [feat, ast]
+  - [rnn, dev]
+  - [cnn, dev]
+  - [ast, dev]

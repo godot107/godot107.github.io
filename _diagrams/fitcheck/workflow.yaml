@@ -1,0 +1,14 @@
+width: 1400
+rows:
+  - - {id: data, icon: doc, title: "Your data", sub: "any numeric column"}
+  - - {id: fit, icon: python, title: "Fit + goodness of fit", sub: "which distribution?"}
+    - {id: dep, icon: filter, title: "Check for streaks", sub: "dependence"}
+    - {id: cand, icon: "badge:95%", title: "Candidate intervals", sub: "textbook + robust"}
+  - - {id: sim, icon: gpu, title: "1,000 simulations", sub: "data like yours"}
+    - {id: rec, icon: review, title: "Recommendation", sub: "the interval that keeps its promise"}
+edges:
+  - [data, fit]
+  - [fit, dep]
+  - [dep, cand]
+  - [cand, sim]
+  - [sim, rec]

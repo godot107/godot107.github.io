@@ -1,0 +1,16 @@
+width: 1400
+rows:
+  - - {id: train, icon: gpu, title: "Train on my PC", sub: "NumPyro + convergence gate"}
+    - {id: st, icon: private, title: "safetensors + SHA-256", sub: "no pickle"}
+  - - {id: s3, icon: s3, title: "Private S3 release", sub: "14-day expiry"}
+    - {id: ssm, icon: ssm, title: "SSM Run Command", sub: "no SSH, port 22 closed"}
+    - {id: ec2, icon: ec2, title: "EC2 t4g.micro", sub: "Caddy HTTPS + FastAPI"}
+  - - {id: user, icon: user, title: "A shopkeeper", sub: "asks for a price"}
+    - {id: ans, icon: web, title: "Price by expected margin", sub: "with honest uncertainty"}
+edges:
+  - [train, st]
+  - [st, s3]
+  - [s3, ssm]
+  - [ssm, ec2]
+  - [user, ans]
+  - [ec2, ans]

@@ -1,0 +1,20 @@
+width: 1400
+rows:
+  - - {id: sec, icon: doc, title: "Latest 10-K", sub: "from SEC EDGAR", x: 0.17}
+    - {id: q, icon: user, title: "A question", sub: "about one company", x: 0.5}
+  - - {id: py, icon: python, title: "Ratio functions", sub: "Python computes every number"}
+    - {id: plan, icon: assistant, title: "Claude plans + writes", sub: "{{placeholders}}, no digits"}
+    - {id: fill, icon: python, title: "Renderer", sub: "value + direction from data"}
+  - - {id: check, icon: filter, title: "Digit check", sub: "3 fails → publish nothing"}
+    - {id: judge, icon: review, title: "Claim judge", sub: "is it in the cited passage?"}
+    - {id: memo, icon: pdf, title: "Memo", sub: "with sources + accession no."}
+edges:
+  - [q, plan]
+  - [sec, py]
+  - [py, plan, "metric list"]
+  - [plan, fill]
+  - [fill, check]
+  - [check, judge]
+  - [judge, memo]
+groups:
+  - {rows: [1, 1], label: "The model chooses words; code supplies every figure"}

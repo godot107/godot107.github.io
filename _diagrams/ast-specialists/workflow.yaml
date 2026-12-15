@@ -1,0 +1,19 @@
+width: 1400
+rows:
+  - - {id: ast, icon: gpu, title: "One pretrained AST", sub: "2M YouTube clips (AudioSet)"}
+  - - {id: esc, icon: "badge:ESC", title: "Everyday sounds", sub: "sirens, dogs, rain"}
+    - {id: mimii, icon: "badge:PUMP", title: "Machine faults", sub: "pumps, valves"}
+    - {id: lung, icon: "badge:LUNG", title: "Lung sounds", sub: "crackles, wheezes"}
+    - {id: bird, icon: "badge:BIRD", title: "Bird species", sub: "noisy field recorders"}
+  - - {id: ways, icon: python, title: "Same three ways on every job", sub: "classic features · frozen + probe · fine-tune"}
+  - - {id: out, icon: review, title: "Is fine-tuning worth it?", sub: "per job, with confidence intervals"}
+edges:
+  - [ast, esc]
+  - [ast, mimii]
+  - [ast, lung]
+  - [ast, bird]
+  - [esc, ways]
+  - [mimii, ways]
+  - [lung, ways]
+  - [bird, ways]
+  - [ways, out]

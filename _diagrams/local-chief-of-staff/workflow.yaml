@@ -1,0 +1,26 @@
+width: 1400
+rows:
+  - - {id: mail, icon: mail, title: "Email", sub: "read-only access"}
+    - {id: msg, icon: chat, title: "Messages", sub: "read-only token"}
+    - {id: board, icon: "badge:TASKS", title: "Task board", sub: "cards and due dates"}
+    - {id: bots, icon: s3, title: "Side-project status", sub: "read from the cloud"}
+  - - {id: timer, icon: timer, title: "Every morning", sub: "06:50, scheduled on the PC"}
+    - {id: code, icon: python, title: "Collectors", sub: "plain code, read-only"}
+    - {id: gpu, icon: gpu, title: "Local AI model", sub: "8B model, my own GPU"}
+    - {id: full, icon: private, title: "Full brief", sub: "stays on the PC"}
+    - {id: redact, icon: filter, title: "Redact", sub: "no names, no dollars"}
+  - - {id: out, icon: mail, title: "Email to myself", sub: "cleaned copy", x: 0.62}
+    - {id: page, icon: cognito, title: "Private status page", sub: "login + MFA", x: 0.88}
+edges:
+  - [mail, code]
+  - [msg, code]
+  - [board, code]
+  - [bots, code]
+  - [timer, code]
+  - [code, gpu, "short text"]
+  - [gpu, full]
+  - [full, redact]
+  - [redact, out]
+  - [redact, page]
+groups:
+  - {rows: [1, 1], label: "On my PC: nothing here goes to a cloud AI"}

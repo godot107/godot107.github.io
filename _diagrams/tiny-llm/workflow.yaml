@@ -1,0 +1,18 @@
+width: 1400
+rows:
+  - - {id: paper, icon: doc, title: "2017 paper", sub: "Attention Is All You Need"}
+    - {id: data, icon: "badge:TXT", title: "Training text", sub: "Shakespeare, TinyStories"}
+  - - {id: build, icon: python, title: "Every piece by hand", sub: "checked against a reference"}
+    - {id: train, icon: gpu, title: "Train at home", sub: "one consumer GPU"}
+    - {id: gen, icon: chat, title: "Guess the next token", sub: "over and over"}
+  - - {id: q1, icon: review, title: "Beats a 4-gram?", sub: "baseline"}
+    - {id: q2, icon: filter, title: "Which choices matter?", sub: "recipes x 3 seeds"}
+    - {id: q3, icon: upscale, title: "Bigger = better?", sub: "size vs quality"}
+edges:
+  - [paper, build]
+  - [data, train]
+  - [build, train]
+  - [train, gen]
+  - [gen, q1]
+  - [gen, q2]
+  - [gen, q3]

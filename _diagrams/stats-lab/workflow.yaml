@@ -1,0 +1,14 @@
+width: 1400
+rows:
+  - - {id: truth, icon: "badge:μ=100", title: "A known truth", sub: "I choose it"}
+  - - {id: sim, icon: gpu, title: "Thousands of studies", sub: "invented from that truth"}
+    - {id: meth, icon: python, title: "Apply the method", sub: "95% interval, MLE"}
+    - {id: count, icon: filter, title: "Count the catches", sub: "did it contain 100?"}
+  - - {id: out, icon: review, title: "Promise vs delivery", sub: "95% promised, how many kept?"}
+    - {id: quake, icon: "badge:USGS", title: "Real capstone", sub: "earthquake data"}
+edges:
+  - [truth, sim]
+  - [sim, meth]
+  - [meth, count]
+  - [count, out]
+  - [out, quake]

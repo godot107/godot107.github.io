@@ -1,0 +1,14 @@
+width: 1400
+rows:
+  - - {id: sim, icon: gpu, title: "Simulator", sub: "I choose when the world changes"}
+    - {id: eia, icon: "badge:EIA", title: "Real grid demand", sub: "7 years, EIA-930"}
+  - - {id: model, icon: python, title: "Forecast model", sub: "trained on the past"}
+    - {id: rules, icon: timer, title: "13 retrain rules", sub: "calendar, drift alarms, error"}
+    - {id: cost, icon: "badge:$", title: "Total cost", sub: "bad forecasts + retrains"}
+  - - {id: out, icon: review, title: "Which rule wins", sub: "per-column drift: mostly noise"}
+edges:
+  - [sim, model]
+  - [eia, model]
+  - [model, rules]
+  - [rules, cost]
+  - [cost, out]

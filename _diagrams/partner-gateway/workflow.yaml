@@ -1,0 +1,20 @@
+width: 1400
+rows:
+  - - {id: pa, icon: users, title: "Partner A systems", sub: "realtor", x: 0.15}
+    - {id: pb, icon: users, title: "Partner B systems", sub: "lender", x: 0.38}
+    - {id: staff, icon: user, title: "Partner staff", sub: "invite-only sign-in", x: 0.86}
+  - - {id: cog, icon: cognito, title: "Cognito", sub: "token per partner, groups", x: 0.15}
+    - {id: gw, icon: apigateway, title: "API Gateway", sub: "API key + quota", x: 0.38}
+    - {id: lam, icon: lambda, title: "Lambda", sub: "logs each partner's inputs", x: 0.61}
+  - - {id: sm, icon: sagemaker, title: "Price model", sub: "SageMaker serverless", x: 0.38}
+    - {id: drift, icon: cloudwatch, title: "Per-partner drift", sub: "alert on odd inputs", x: 0.61}
+    - {id: page, icon: web, title: "Partner page", sub: "own usage + data health", x: 0.86}
+edges:
+  - [pa, cog]
+  - [pb, cog]
+  - [cog, gw]
+  - [staff, page]
+  - [gw, lam]
+  - [lam, sm]
+  - [lam, drift]
+  - [drift, page]

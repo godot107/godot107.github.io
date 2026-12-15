@@ -11,6 +11,12 @@ thumbnail: assets/img/financial-analyst-agent/workflow.png
 og_image: https://willieman.com/assets/img/og/ai-financial-analyst-not-allowed-to-write-numbers.png
 ---
 
+**If your job involves writing about numbers (month-end commentary, board packs, credit reviews,
+audit-facing reports) and you want AI to draft the words without ever inventing a figure, this is a
+pattern you can use.** The model writes sentences around named slots, code fills every number from
+data you already trust, and a checker throws out any digit the model typed itself. A memo costs 3–9
+cents, and you can [try it free as an agent skill](https://agensi.io/skills/sec-10-k-company-memo-with-checked-numbers).
+
 Ask a language model to analyse a company's accounts and you get something that reads beautifully
 and cannot be trusted. Not because the model is careless — because you cannot tell, from the page,
 which figures came from the filing and which came from the model's memory of a company it has read

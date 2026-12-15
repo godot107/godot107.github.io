@@ -201,7 +201,7 @@ Coverage note: FDIC and Federal Reserve orders, which cover state-chartered bank
 reliably, so this part covers national banks and savings institutions only. The enforcement data stays in the
 research and doesn't reach the dashboard or the chat, because an "under order" flag could be used to unmask a
 pseudonymous bank. The full results are in the project's
-reports; the code is private for now.
+reports, [available on request](#contact).
 
 ## 🧭 Update: what banks actually did, and a playbook of paths {#playbook}
 
@@ -232,7 +232,7 @@ profit within a year, and of those, 16% failed.
 The honest limit: this is history, not cause and effect. Banks that could raise capital were often healthier to
 begin with, and the deciding question, whether investors would put money in, isn't in any public report. The plan
 can name the right steps; it can't tell which ones a given bank can pull off. The full playbook is in
-the project's reports; the code is private for now.
+the project's reports, [available on request](#contact).
 
 ## 🛠️ What I built on top of it
 
@@ -331,7 +331,7 @@ is history about failed banks only; it doesn't point at open ones.
   failures don't automatically transfer.
 
 The code, the pre-registration, the results, the design decisions and the full list of lessons are in the project's
-repository, which is private for now.
+repository, which is private for now. It's available on request: [send me a note](#contact).
 
 *An independent personal research project using public FDIC data. Not affiliated with or endorsed by the FDIC or
 any other agency. Informational research only, not financial, investment or legal advice. Only banks that failed

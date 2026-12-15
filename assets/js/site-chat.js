@@ -396,4 +396,12 @@
   });
   if (get(OPENKEY) === "1") toggle(true);
   restoring = false;
+
+  // Any link to "#contact" (e.g. "source code on request" in a post) opens the panel on the contact form.
+  function openContact() { toggle(true); mode("contact"); }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#contact"]');
+    if (a) { e.preventDefault(); openContact(); }
+  });
+  if (location.hash === "#contact") openContact();
 })();

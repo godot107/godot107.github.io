@@ -37,7 +37,7 @@ deductible and wind/hail terms, and decide before the renewal date. The gap was 
 That's a small version of a common problem. Insurers, banks and government offices receive piles of documents
 in inconsistent formats, and they need structured data they can trust, with a person checking whatever the
 machine is unsure about. So I built that, on Microsoft Azure, and tested it the way I'd want a vendor to test it
-for me. The code is private for now.
+for me. The source code is private for now. It's available on request: [send me a note](#contact).
 
 ## What I built
 
@@ -256,7 +256,7 @@ Entra ID, no passwords or keys.
 <div class="caption">How a letter moves through the system. Values the checks trust go straight to Azure SQL; anything unsure goes to a person in the Power Apps review app first.</div>
 
 For a production version (private networking, no public endpoints, separate dev/test/prod), the repo has a
-reference architecture; the repo is private for now.
+reference architecture, also [available on request](#contact).
 
 *Stack: Azure AI Document Intelligence (layout + custom neural), Azure AI Language, Power Apps, Azure SQL,
 Power BI, Databricks (Unity Catalog, MLflow), Azure AI Foundry, Bicep, Python, GitHub Actions.*

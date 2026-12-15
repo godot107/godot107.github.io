@@ -21,7 +21,7 @@ plain English, gets its numbers from the warehouse and its explanations from the
 first post covered what the 2025 laws cost. This one covers what it took to make the assistant safe to put in front
 of people.
 
-The code and evaluation runs are private for now.
+The source code and evaluation runs are private for now. They're available on request: [send me a note](#contact).
 
 ## Two ways to search: mine, and Foundry's
 

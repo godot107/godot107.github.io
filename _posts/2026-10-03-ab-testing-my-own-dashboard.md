@@ -13,6 +13,8 @@ og_image: https://willieman.com/assets/img/og/ab-testing-my-own-dashboard.png
 
 _An end-to-end A/B test on the Hiring Demand Monitor, a dashboard I built on [Indeed Hiring Lab](https://www.hiringlab.org/)'s public Job Postings Index. Work in progress: the method and the pipeline are done, and **no real-traffic result exists yet**. Source: [github.com/godot107/ab-lab](https://github.com/godot107/ab-lab)._
 
+_\*Correction, December 16, 2026: Indeed Hiring Lab revised its 2026 figures upward by about 2 points after this post went out. The original text said the index touched 100 in June 2026 and stood at 103.8 on September 25; with the revised data, the 2026 low is 101.85 (June 2) and the September 25 value is 106.2. Two sector figures moved too (physicians & surgeons 199 → 201, therapy 186 → 191). The numbers above use the revised data. Nothing in the A/B test depends on them._
+
 ---
 
 Running an A/B test is easy. Splitting traffic is a few lines of code. What's hard is
@@ -51,11 +53,12 @@ The post-pandemic shape is striking once you plot it:
 - **The boom.** They passed the baseline within a year and peaked at **161 on March 31, 2022**,
   when employers were advertising roughly 60% more openings than before the pandemic.
 - **The long cool-down.** From there they eased back for more than four years: 143 at the start
-  of 2023, 120 at the start of 2024, 111 at the start of 2025, and touching **100**, the
-  pre-pandemic level, in June 2026. As of September 25, 2026, the index stands at 103.8.
+  of 2023, 120 at the start of 2024, 111 at the start of 2025, and bottoming out at about
+  **102**, just above the pre-pandemic level, in June 2026. As of September 25, 2026, the index
+  stands at 106.2.*
 
 The national number hides a split by sector. Healthcare is far above its 2020 baseline:
-physicians & surgeons at about 199, therapy at 186. Much of tech and knowledge work sits well
+physicians & surgeons at about 201, therapy at 191. Much of tech and knowledge work sits well
 below it: software development at 78, IT infrastructure at 69, and data & analytics, the field
 I work in, at 62. Some of those are recovering (software development is up from 64 a year ago).
 They are still below where they were before the pandemic.

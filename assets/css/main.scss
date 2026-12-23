@@ -243,3 +243,20 @@
     text-decoration: none;
   }
 }
+
+/*
+ * Blog list thumbnails (_pages/blog.md). Beside the text (col-sm and up) the slot stays square,
+ * matching the 1000x1000 covers from bin/make_covers.py, however tall the text wraps.
+ * On phones the image stacks full-width below the text and keeps its own shape.
+ */
+.post-thumb {
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 576px) {
+  .post-thumb {
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+}

@@ -7,7 +7,7 @@ tags: data-science
 categories: project
 giscus_comments: true
 related_posts: true
-thumbnail: assets/img/tiny-llm/overfitting.png
+thumbnail: assets/img/tiny-llm/cover.png
 og_image: https://willieman.com/assets/img/og/i-built-a-tiny-chatgpt-from-the-2017-paper.png
 ---
 

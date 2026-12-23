@@ -7,7 +7,7 @@ tags: data-science
 categories: project
 giscus_comments: true
 related_posts: true
-thumbnail: assets/img/partner-gateway/drift_experiment.png
+thumbnail: assets/img/partner-gateway/cover.png
 og_image: https://willieman.com/assets/img/og/your-model-works-now-a-partner-wants-to-call-it.png
 ---
 

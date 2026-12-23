@@ -7,7 +7,7 @@ tags: data-science
 categories: project
 giscus_comments: true
 related_posts: true
-thumbnail: assets/img/audio-kws/results_accuracy_vs_params.png
+thumbnail: assets/img/audio-kws/cover.png
 og_image: https://willieman.com/assets/img/og/97-percent-accurate-and-it-still-misses-one-command-in-four.png
 ---
 

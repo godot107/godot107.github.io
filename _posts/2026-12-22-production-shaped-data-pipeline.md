@@ -7,7 +7,7 @@ tags: data-science
 categories: project
 giscus_comments: true
 related_posts: true
-thumbnail: assets/img/airflow-elt/icon-workflow.png
+thumbnail: assets/img/airflow-elt/cover.png
 og_image: https://willieman.com/assets/img/og/production-shaped-data-pipeline.png
 ---
 

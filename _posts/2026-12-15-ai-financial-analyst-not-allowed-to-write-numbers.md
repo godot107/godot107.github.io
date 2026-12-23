@@ -7,7 +7,7 @@ tags: data-science
 categories: project
 giscus_comments: true
 related_posts: true
-thumbnail: assets/img/financial-analyst-agent/workflow.png
+thumbnail: assets/img/financial-analyst-agent/cover.png
 og_image: https://willieman.com/assets/img/og/ai-financial-analyst-not-allowed-to-write-numbers.png
 ---
 

@@ -7,7 +7,7 @@ tags: data-science
 categories: project
 giscus_comments: true
 related_posts: true
-thumbnail: assets/img/thinking-bayesian/pricing-shrinkage.png
+thumbnail: assets/img/thinking-bayesian/cover.png
 og_image: https://willieman.com/assets/img/og/thinking-bayesian-six-decisions.png
 ---
 

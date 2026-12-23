@@ -7,7 +7,7 @@ tags: data-science
 categories: project
 giscus_comments: true
 related_posts: true
-thumbnail: assets/img/retrain-trigger/01_fig2.png
+thumbnail: assets/img/retrain-trigger/cover.png
 og_image: https://willieman.com/assets/img/og/the-drift-alarm-that-never-rang.png
 ---
 

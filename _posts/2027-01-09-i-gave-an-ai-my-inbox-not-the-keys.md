@@ -7,7 +7,7 @@ tags: data-science
 categories: project
 giscus_comments: true
 related_posts: true
-thumbnail: assets/img/local-chief-of-staff/workflow.png
+thumbnail: assets/img/local-chief-of-staff/cover.png
 og_image: https://willieman.com/assets/img/og/i-gave-an-ai-my-inbox-not-the-keys.png
 ---
 

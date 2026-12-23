@@ -7,7 +7,7 @@ tags: data-science
 categories: project
 giscus_comments: true
 related_posts: true
-thumbnail: assets/img/grid-mining/caiso-forecast-mismatch.png
+thumbnail: assets/img/grid-mining/cover.png
 og_image: https://willieman.com/assets/img/og/i-tried-to-beat-the-grid-operators-forecasts.png
 ---
 

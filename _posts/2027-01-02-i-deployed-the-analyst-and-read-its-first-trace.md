@@ -7,7 +7,7 @@ tags: data-science
 categories: project
 giscus_comments: true
 related_posts: true
-thumbnail: assets/img/financial-analyst-agent/architecture.png
+thumbnail: assets/img/financial-analyst-agent/cover-trace.png
 og_image: https://willieman.com/assets/img/og/i-deployed-the-analyst-and-read-its-first-trace.png
 ---
 

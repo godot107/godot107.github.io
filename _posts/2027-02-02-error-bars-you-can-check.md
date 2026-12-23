@@ -7,7 +7,7 @@ tags: data-science
 categories: project
 giscus_comments: true
 related_posts: true
-thumbnail: assets/img/fitcheck/workflow.png
+thumbnail: assets/img/fitcheck/cover.png
 og_image: https://willieman.com/assets/img/og/error-bars-you-can-check.png
 ---
 

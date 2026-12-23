@@ -7,7 +7,7 @@ tags: data-science
 categories: project
 giscus_comments: true
 related_posts: true
-thumbnail: assets/img/stats-lab/workflow.png
+thumbnail: assets/img/stats-lab/cover.png
 og_image: https://willieman.com/assets/img/og/what-95-percent-confident-really-promises.png
 ---
 
